@@ -11,9 +11,9 @@ import logging
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, Request
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, JSONResponse
 
-from fastapi.middleware.cors import CORSMiddleware
 from forgesight.api import routes_batches, routes_releases, routes_reports, routes_sessions
 from forgesight.api.deps import get_pool_singleton
 from forgesight.db.migrate import migrate
